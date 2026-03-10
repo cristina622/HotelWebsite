@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root{
+  --accent:#36c2ff;
+  --accent-2:#ff6ec7;
+  --dark:#0e0f13;
+  --light:#ffffff;
+  --muted:#eef3ff; /* site-wide background color */
+}
+
+*{box-sizing:border-box;}
+
+html,body{
+  margin:0;
+  padding:0;
+  font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:#222;
+  background:var(--muted);
+  scroll-behavior:smooth;
+}
+
+/* Header / Nav */
+.header{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:999;
+  background:rgba(14,15,19,0.12); /* transparent look */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.15);
+}
+
+.nav{
+  max-width:1200px;
+  margin:0 auto;
+  padding:14px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:var(--light);
+}
+
+.logo img{ height:28px; }
+.logo span{ font-weight:600; letter-spacing:.5px; }
+
+.menu{ display:flex; gap:20px; align-items:center; }
+.menu a{
+  color:#fff; text-decoration:none; font-weight:500;
+  padding:8px 12px; border-radius:999px; transition:.2s ease;
+}
+.menu a:hover{ background:rgba(255,255,255,0.15); }
+
+/* Hero */
+.hero{
+  position:relative;
+  min-height:84vh;
+  display:grid; place-items:center;
+  color:#fff; text-align:center;
+  background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.35)), url('https://cdn1.iguzzini.com/getmedia/cfa71850-da04-43da-b825-e326605d6ba7/corales-hotel-tenerife-01?height=1200&width=1920') center/cover no-repeat fixed;
+}
+.hero h1{ font-size:clamp(32px,5vw,56px); line-height:1.05; margin:0 12px; text-shadow:0 10px 30px rgba(0,0,0,.5); }
+.hero p{ margin:14px auto 26px; max-width:780px; opacity:.95; }
+.cta{
+  display:inline-block; padding:12px 18px; border-radius:14px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff; text-decoration:none; font-weight:600;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.section{ max-width:1100px; margin:60px auto; padding:0 18px; }
+.section h2{
+  margin:0 0 12px; font-size:clamp(24px,3vw,34px);
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+
+.card{
+  background:#fff; border-radius:18px; padding:20px;
+  box-shadow:0 16px 40px rgba(0,0,0,.06); border:1px solid #f0f0f0;
+}
+
+.grid{ display:grid; grid-template-columns:repeat(12,1fr); gap:16px; }
+.grid-2 > *{ grid-column: span 6; }
+.grid-3 > *{ grid-column: span 4; }
+@media (max-width: 900px){
+  .grid-2 > *{ grid-column: span 12; }
+  .grid-3 > *{ grid-column: span 12; }
+}
+
+.list{ padding-left:18px; }
+
+.map{ width:100%; height:360px; border:0; border-radius:16px; }
+
+/* Gallery - varied sizes + hover scale */
+.gallery{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap:14px;
+}
+.gallery a{
+  position:relative; display:block; overflow:hidden; border-radius:14px;
+  box-shadow:0 10px 24px rgba(0,0,0,.08); border:1px solid #eee;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.gallery a:hover{
+  transform: scale(1.035);
+  z-index:2;
+  box-shadow:0 20px 50px rgba(0,0,0,.18);
+}
+.gallery img{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.tile{ height:220px; }
+.tile.wide{ grid-column: span 2; height:220px; }
+.tile.tall{ height:340px; }
+.tile.big{ grid-column: span 2; height:340px; }
+@media (max-width:640px){
+  .tile, .tile.wide, .tile.tall, .tile.big{ grid-column: span 1; height:220px; }
+}
+
+/* Menu list */
+.menu-list{ display:grid; grid-template-columns:repeat(12,1fr); gap:16px; }
+.menu-list .group{ grid-column: span 6; }
+.menu-item{ display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px dashed #e6e6e6; }
+.price{ font-weight:600; color:#333; }
+.badge{
+  display:inline-block; padding:2px 8px; font-size:12px; border-radius:999px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; margin-left:6px;
+}
+
+/* Form styles */
+.form{
+  display:grid; grid-template-columns:repeat(12,1fr); gap:16px;
+}
+.form .field{ grid-column: span 6; display:flex; flex-direction:column; gap:6px; }
+.form .field.full{ grid-column: span 12; }
+.input, .select, .textarea{
+  padding:12px 14px; border:1px solid #dfe3ea; border-radius:12px; background:#fff;
+  font:inherit;
+}
+.textarea{ min-height:100px; resize:vertical; }
+.button{
+  appearance:none; border:0; padding:12px 16px; border-radius:12px;
+  font-weight:600; cursor:pointer; color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 10px 24px rgba(0,0,0,.12);
+}
+.helper{ font-size:12px; color:#697386; }
+
+/* Footer */
+.footer{ background:#0f1117; color:#d0d7e3; padding:30px 18px; margin-top:60px; }
+.footer .wrap{ max-width:1100px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+.social{ display:flex; gap:12px; align-items:center; }
+.social a{ width:38px;height:38px;display:grid;place-items:center; background:#161b22;border-radius:50%;text-decoration:none; border:1px solid rgba(255,255,255,.08); }
+.social svg{ width:20px;height:20px;fill:#d0d7e3; }
+.small{ color:#99a1b3; font-size:12px; }

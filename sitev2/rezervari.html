@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rezervări | Royal Hideaway Corales Suites</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <a class="logo" href="index.html">
+        <img src="https://www.pngkey.com/png/detail/439-4397012_logo-royal-hideaway-luxury-hotels-resorts.png" alt="Royal Hideaway logo" />
+        <span>Corales Suites</span>
+      </a>
+      <div class="menu">
+        <a href="index.html">Acasă</a>
+        <a href="galerie.html">Galerie</a>
+        <a href="restaurant.html">Restaurant</a>
+        <a href="rezervari.html">Rezervări</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="section">
+    <h2>Rezervări (formular demonstrativ)</h2>
+    <div class="card">
+      <form class="form" onsubmit="event.preventDefault(); alert('Formular trimis (demo).');">
+        <div class="field">
+          <label for="checkin">Data sosire</label>
+          <input id="checkin" class="input" type="date" required />
+        </div>
+        <div class="field">
+          <label for="checkout">Data plecare</label>
+          <input id="checkout" class="input" type="date" required />
+        </div>
+
+        <div class="field">
+          <label for="rooms">Camere</label>
+          <select id="rooms" class="select" required>
+            <option value="1" selected>1 cameră</option>
+            <option value="2">2 camere</option>
+            <option value="3">3 camere</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="roomtype">Tip cameră</label>
+          <select id="roomtype" class="select">
+            <option>Suite 1 dormitor</option>
+            <option>Suite 2 dormitoare</option>
+            <option>Suite 3 dormitoare</option>
+            <option>Suite cu piscină privată</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="adults">Adulți</label>
+          <input id="adults" class="input" type="number" min="1" max="10" value="2" required />
+        </div>
+        <div class="field">
+          <label for="children">Copii</label>
+          <input id="children" class="input" type="number" min="0" max="10" value="0" />
+        </div>
+
+        <div class="field">
+          <label for="board">Regim de masă</label>
+          <select id="board" class="select">
+            <option>Mic dejun</option>
+            <option>Demi-pensiune</option>
+            <option>Pensiune completă</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="promo">Cod promoțional (opțional)</label>
+          <input id="promo" class="input" type="text" placeholder="Ex: ROYAL10" />
+        </div>
+
+        <div class="field full">
+          <label for="requests">Solicitări speciale</label>
+          <textarea id="requests" class="textarea" placeholder="Ex: etaj superior, vedere ocean, pat pentru copil..."></textarea>
+          <span class="helper">Acesta este un formular demonstrativ. Rezervările reale se fac pe site-ul oficial Barceló.</span>
+        </div>
+
+        <div class="field full">
+          <button class="button" type="submit">Verifică disponibilitatea (DEMO)</button>
+        </div>
+      </form>
+      <p style="margin-top:12px" class="small">
+        Pentru rezervări oficiale: <a href="https://www.barcelo.com/en-ww/royal-hideaway-corales-suites-2/" target="_blank" rel="noopener">site-ul Barceló</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span class="small">© Pagina demo educațională</span>
+      <div class="social">
+        <a href="https://www.facebook.com/RoyalHideawayCorales/" target="_blank" aria-label="Facebook" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 12.07C22 6.48 17.52 2 11.93 2 6.35 2 1.87 6.48 1.87 12.07c0 4.99 3.66 9.13 8.45 9.98v-7.06H7.9v-2.92h2.42V9.41c0-2.4 1.43-3.74 3.62-3.74 1.05 0 2.15.19 2.15.19v2.37h-1.21c-1.19 0-1.56.74-1.56 1.5v1.8h2.66l-.43 2.92h-2.23v7.06c4.79-.85 8.45-4.99 8.45-9.98z"/></svg></a>
+        <a href="https://www.instagram.com/royalhideawaycoralesresort/" target="_blank" aria-label="Instagram" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2-24 5-5V7c0-2.76-2.24-5-5-5H7zm10 2a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3h10zm-5 3a5 5 0 100 10 5 5 0 000-10zm0 2.2A2.8 2.8 0 1110.2 12 2.8 2.8 0 0112 9.2zm5.35-.75a1.05 1.05 0 11-1.05-1.05 1.05 1.05 0 011.05 1.05z"/></svg></a>
+        <a href="https://www.barcelo.com/en-ww/royal-hideaway-corales-suites-2/" target="_blank" aria-label="Site oficial" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10.011 10.011 0 0012 2zm0 18a8 8 0 118-8 8.009 8.009 0 01-8 8zm3.5-7h-7a.5.5 0 110-1h7a.5.5 0 110 1z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
